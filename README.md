@@ -1,59 +1,67 @@
-# BookLibrary
+# Book Library
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.2.
+A small Angular application for managing a personal book library, built as part of an individual COOP training assignment. It demonstrates core Angular concepts including standalone components, Signals-based state management, routing, custom pipes, and a custom directive.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Browse a list of books with cover images, genre, author, and availability status
+- View full details of a single book on its own page
+- Add new books through a validated form
+- Delete books or mark them as favorites
+- Live search by title
+- Responsive card-based layout
+
+## Angular Concepts Demonstrated
+
+- **Components**: AppComponent, HeaderComponent, BookListComponent, BookItemComponent, AddBookComponent, BookDetailComponent (parent/child structure)
+- **Signals**: book state is stored and updated in `BooksService`
+- **Routing**: home route (`/`), detail route (`/item/:id`), wildcard "not found" route
+- **Property, Event, Attribute, Class, and Two-Way Binding**: used throughout the components
+- **Custom Pipe**: `ItemFilterPipe` filters books by title
+- **Built-in parameterized Pipe**: `slice` (description preview) and `uppercase` (genre)
+- **Custom Directive**: `HighlightActiveDirective` highlights favorited books
+- **Dependency Injection**: `BooksService` injected via `inject()`
+- **Template reference variable** and **`ngOnInit`**: used in the add-book form and book list
+
+## Tech Stack
+
+- Angular (standalone components, Signals, modern control flow syntax)
+- TypeScript
+- Open Library Covers API (real book cover images)
+
+## Prerequisites
+
+- Node.js installed on your machine
+
+## Getting Started
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Then open `http://localhost:4200/` in your browser.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Build
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Compiled output is written to the `dist/` folder.
 
-## Running unit tests
+## Project Structure
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+src/app/
+├── add-book/       # Form to add a new book
+├── book-detail/    # Single book detail page
+├── book-item/      # Individual book card
+├── book-list/      # Home page listing all books
+├── directives/     # Custom highlight directive
+├── header/         # App header
+├── not-found/      # 404 page
+├── pipes/          # Custom search filter pipe
+├── services/       # BooksService (state management)
+└── book.model.ts   # Book TypeScript interface
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
